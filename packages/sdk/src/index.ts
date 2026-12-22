@@ -2472,8 +2472,6 @@ export class EscrowClient extends SorobanClient {
     return { amounts, released };
   }
 
-
-
   /**
    * Create an escrow in the `created` (unfunded) state. `payer` must sign for
    * it; the contract assigns and returns the new id.
@@ -2784,7 +2782,7 @@ function parseAmount(amount: string): bigint {
   try {
     value = BigInt(amount);
   } catch {
-    throw new Error(`Invalid amount: ${amount}. Expected a decimal integer string.`);
+    throw new TypeError(`Invalid amount: ${amount}. Expected a decimal integer string.`);
   }
   if (value < I128_MIN || value > I128_MAX) {
     throw new Error(`Invalid amount: ${amount}. Must fit in a signed 128-bit integer.`);
